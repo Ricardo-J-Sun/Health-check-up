@@ -1,0 +1,221 @@
+/* ========================================
+   个人信息页 - 绿色健康主题
+   ======================================== */
+
+   page {
+    background-color: #f4f6f9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  
+  .page {
+    min-height: 100vh;
+    background-color: #f4f6f9;
+    padding-bottom: 140rpx;
+  }
+  
+  /* ==========================================
+     用户头部
+     ========================================== */
+  .user-header {
+    background: linear-gradient(160deg, #2eb6a4 0%, #1fa392 60%, #17917f 100%);
+    padding: 0 0 48rpx 0;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .user-header::before {
+    content: '';
+    position: absolute;
+    width: 260rpx;
+    height: 260rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    top: -80rpx;
+    right: -40rpx;
+  }
+  
+  .user-header::after {
+    content: '';
+    position: absolute;
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    bottom: 20rpx;
+    left: -30rpx;
+  }
+  
+  /* 状态栏 + 导航栏占位 */
+  .status-bar {
+    height: env(safe-area-inset-top);
+    min-height: 44rpx;
+  }
+  
+  .nav-bar {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .nav-title {
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  
+  /* 用户信息 */
+  .user-info {
+    display: flex;
+    align-items: center;
+    padding: 0 40rpx;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .avatar {
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 50%;
+    border: 4rpx solid rgba(255, 255, 255, 0.5);
+    margin-right: 28rpx;
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  .user-detail {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .user-name-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12rpx;
+  }
+  
+  .user-name {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #ffffff;
+    margin-right: 16rpx;
+  }
+  
+  .member-tag {
+    flex-shrink: 0;
+  }
+  
+  .user-phone {
+    font-size: 24rpx;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  
+  /* ==========================================
+     订单统计卡片
+     ========================================== */
+  .order-card {
+    display: flex;
+    align-items: center;
+    margin: -28rpx 28rpx 0;
+    padding: 36rpx 0;
+    background-color: #ffffff;
+    border-radius: 20rpx;
+    box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+    position: relative;
+    z-index: 2;
+  }
+  
+  .stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stat-num {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #2d2d2d;
+    margin-bottom: 8rpx;
+    line-height: 1;
+  }
+  
+  .stat-label {
+    font-size: 22rpx;
+    color: #999999;
+  }
+  
+  .stat-divider {
+    width: 1rpx;
+    height: 48rpx;
+    background-color: #eeeeee;
+    flex-shrink: 0;
+  }
+  
+  /* ==========================================
+     区块标题
+     ========================================== */
+  .section {
+    margin-top: 28rpx;
+  }
+  
+  .section-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #333333;
+    padding: 0 40rpx 16rpx;
+  }
+  
+  /* ==========================================
+     菜单卡片
+     ========================================== */
+  .menu-card {
+    margin: 0 28rpx;
+    background-color: #ffffff;
+    border-radius: 20rpx;
+    overflow: hidden;
+  }
+  
+  .menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28rpx 32rpx;
+    border-bottom: 1rpx solid #f2f2f2;
+  }
+  
+  .menu-item-last {
+    border-bottom: none;
+  }
+  
+  .menu-left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .menu-icon-wrap {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 24rpx;
+    flex-shrink: 0;
+  }
+  
+  .menu-icon-green  { background: linear-gradient(135deg, #d4f5ef, #e8faf6); }
+  .menu-icon-orange { background: linear-gradient(135deg, #fdecd0, #fef5e7); }
+  .menu-icon-blue   { background: linear-gradient(135deg, #dceefb, #eef6fd); }
+  .menu-icon-teal   { background: linear-gradient(135deg, #d0f0ec, #e8f8f5); }
+  .menu-icon-purple { background: linear-gradient(135deg, #ede0f8, #f5eefa); }
+  .menu-icon-grey   { background: linear-gradient(135deg, #ececec, #f5f5f5); }
+  .menu-icon-pink   { background: linear-gradient(135deg, #fde4ec, #fef2f6); }
+  
+  .menu-text {
+    font-size: 28rpx;
+    color: #333333;
+    font-weight: 500;
+  }

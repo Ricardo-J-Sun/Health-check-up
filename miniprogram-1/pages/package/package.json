@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "tab-bar": "/compoents/tab-bar/tab-bar",
+    "van-search": "@vant/weapp/search/index",
+    "van-dropdown-menu": "@vant/weapp/dropdown-menu/index",
+    "van-dropdown-item": "@vant/weapp/dropdown-item/index",
+    "van-tag": "@vant/weapp/tag/index",
+    "van-loading": "@vant/weapp/loading/index"
+  },
+  "navigationBarTitleText": "体检套餐",
+  "navigationBarBackgroundColor": "#2eb6a4",
+  "navigationBarTextStyle": "white"
+}

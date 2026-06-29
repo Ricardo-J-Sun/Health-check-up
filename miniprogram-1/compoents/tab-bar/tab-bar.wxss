@@ -1,0 +1,7 @@
+/* compoents/tab-bar/tab-bar.wxss */
+
+/* van-tabbar 设为 fixed 后自带底部吸附，
+   此处仅做页面底部安全区占位的微调 */
+:host {
+  display: block;
+}

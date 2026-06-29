@@ -1,0 +1,16 @@
+<!-- components/tab-bar/tab-bar.wxml -->
+<!-- 底部固定导航栏组件，使用 Vant Weapp van-tabbar -->
+<!-- 父页面通过 currentTab 属性传入当前激活的 tab 索引 -->
+<van-tabbar
+  active="{{ currentTab }}"
+  active-color="#2eb6a4"
+  fixed="{{ true }}"
+  safe-area-inset-bottom="{{ true }}"
+  bind:change="onChange"
+>
+  <van-tabbar-item
+    wx:for="{{ tabs }}"
+    wx:key="index"
+    icon="{{ item.icon }}"
+  >{{ item.name }}</van-tabbar-item>
+</van-tabbar>

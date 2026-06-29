@@ -1,0 +1,109 @@
+<view class="page">
+
+<!-- 顶部固定区域：搜索 + 筛选 -->
+<view class="fixed-header">
+  <!-- 搜索栏 -->
+  <view class="search-wrap">
+    <van-search
+      value="{{ searchValue }}"
+      placeholder="搜索套餐名称或医院"
+      shape="round"
+      background="#ffffff"
+      bind:change="onSearchChange"
+      bind:search="onSearch"
+    />
+  </view>
+
+  <!-- 筛选栏 -->
+  <van-dropdown-menu active-color="#2eb6a4" custom-class="filter-menu">
+    <van-dropdown-item
+      value="{{ filterItem }}"
+      options="{{ itemOptions }}"
+      bind:change="onItemChange"
+    />
+    <van-dropdown-item
+      value="{{ filterHospital }}"
+      options="{{ hospitalOptions }}"
+      bind:change="onHospitalChange"
+    />
+    <van-dropdown-item
+      value="{{ filterSort }}"
+      options="{{ sortOptions }}"
+      bind:change="onSortChange"
+    />
+  </van-dropdown-menu>
+</view>
+
+<!-- 固定头部占位 -->
+<view class="header-spacer"></view>
+
+<!-- 套餐列表（可滚动 + 上拉加载） -->
+<scroll-view
+  class="package-scroll"
+  scroll-y="{{ true }}"
+  enhanced="{{ true }}"
+  show-scrollbar="{{ false }}"
+  bindscrolltolower="onLoadMore"
+  refresher-enabled="{{ true }}"
+  refresher-triggered="{{ refreshing }}"
+  bindrefresherrefresh="onRefresh"
+>
+
+  <!-- 套餐卡片列表 -->
+  <view class="pkg-list">
+    <view
+      class="pkg-card"
+      wx:for="{{ packageList }}"
+      wx:key="id"
+      bindtap="onPkgTap"
+      data-id="{{ item.id }}"
+    >
+      <!-- 左侧图片 -->
+      <image class="pkg-img" src="{{ item.image }}" mode="aspectFill"></image>
+
+      <!-- 右侧信息 -->
+      <view class="pkg-info">
+        <text class="pkg-name">{{ item.name }}</text>
+        <view class="pkg-hospital">
+          <van-icon name="location-o" size="24rpx" color="#2eb6a4" />
+          <text class="pkg-hospital-name">{{ item.hospital }}</text>
+        </view>
+        <view class="pkg-items-row">
+          <text class="pkg-items-label">含</text>
+          <text class="pkg-items-text">{{ item.items }}</text>
+        </view>
+        <view class="pkg-bottom">
+          <view class="pkg-price-row">
+            <text class="pkg-price-unit">¥</text>
+            <text class="pkg-price">{{ item.price }}</text>
+            <text class="pkg-price-origin" wx:if="{{ item.originPrice }}">¥{{ item.originPrice }}</text>
+          </view>
+          <view class="pkg-tags">
+            <van-tag
+              wx:for="{{ item.tags }}"
+              wx:for-item="tag"
+              wx:key="*this"
+              type="success"
+              plain
+              color="#2eb6a4"
+              custom-class="pkg-tag"
+            >{{ tag }}</van-tag>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="load-status">
+    <van-loading wx:if="{{ loading }}" size="24px" color="#2eb6a4">加载中...</van-loading>
+    <text wx:elif="{{ noMore }}" class="no-more-text">— 没有更多套餐了 —</text>
+    <text wx:else class="load-hint">上拉加载更多</text>
+  </view>
+
+</scroll-view>
+
+<!-- 底部导航栏 -->
+<tab-bar currentTab="{{1}}"></tab-bar>
+
+</view>

@@ -1,0 +1,152 @@
+<view class="page-container">
+
+<!-- ============ 列表视图 ============ -->
+<view wx:if="{{ !showDetail }}">
+
+ <!-- 顶部筛选 -->
+<view class="filter-bar" style="padding-top: {{ statusBarHeight }}px;">
+  <van-dropdown-menu active-color="#2eb6a4">
+    <van-dropdown-item
+      id="dd-type"
+      value=""
+      options="{{ filterType }}"
+      bind:change="onTypeChange"
+    />
+    <van-dropdown-item
+      id="dd-time"
+      value=""
+      options="{{ filterTime }}"
+      bind:change="onTimeChange"
+    />
+    <van-dropdown-item
+      id="dd-score"
+      value=""
+      options="{{ filterScore }}"
+      bind:change="onScoreChange"
+    />
+  </van-dropdown-menu>
+</view>
+
+<!-- 筛选栏占位，防止内容被遮挡 -->
+<view style="height: {{ navBarHeight }}px;"></view>
+
+  <!-- 记录列表 -->
+  <view class="record-list">
+    <view
+      class="record-card"
+      wx:for="{{ records }}"
+      wx:key="id"
+      bindtap="onRecordTap"
+      data-id="{{ item.id }}"
+    >
+      <view class="record-top">
+        <view class="record-type-row">
+          <text class="record-type">{{ item.type }}</text>
+          <van-tag type="{{ item.tagColor }}" plain="{{ true }}">{{ item.status }}</van-tag>
+        </view>
+        <view class="record-hospital">{{ item.hospital }}</view>
+        <view class="record-bottom">
+          <text class="record-date">{{ item.date }}</text>
+          <view class="record-score-row">
+            <text class="record-score-label">健康评分</text>
+            <view class="score-bar-bg">
+              <view class="score-bar-fill {{ item.scoreClass }}" style="width: {{ item.scoreWidth }}"></view>
+            </view>
+            <text class="record-score-num">{{ item.score }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{ records.length === 0 }}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无体检记录</text>
+    </view>
+  </view>
+
+  <tab-bar currentTab="{{2}}"></tab-bar>
+</view>
+
+<!-- ============ 详情视图 ============ -->
+<view wx:if="{{ showDetail }}" class="detail-view">
+
+  <!-- 顶部返回 + 标题 -->
+  <view class="detail-header" style="padding-top: {{ statusBarHeight }}px; position: fixed; top: 0; left: 0; right: 0; z-index: 999;">
+  <view class="back-btn" bindtap="onBackToList">
+    <van-icon name="arrow-left" size="20" color="#fff" />
+  </view>
+  <text class="detail-title">体检报告详情</text>
+</view>
+
+<!-- 固定区域占位（返回栏 + 评分区） -->
+<view wx:if="{{ showDetail }}" class="detail-placeholder"></view>
+
+  <!-- 评分圆 -->
+<view class="score-circle-section" style="position: fixed; top: {{ navBarHeight }}px; left: 0; right: 0; z-index: 998;">
+    <view class="score-circle">
+      <text class="score-circle-num">{{ detailRecord.score }}</text>
+      <text class="score-circle-label">健康评分</text>
+    </view>
+    <view class="score-meta">
+      <text class="score-meta-item">{{ detailRecord.type }}</text>
+      <text class="score-meta-sep">|</text>
+      <text class="score-meta-item">{{ detailRecord.date }}</text>
+      <text class="score-meta-sep">|</text>
+      <text class="score-meta-item">{{ detailRecord.hospital }}</text>
+    </view>
+  </view>
+
+  <!-- 指标卡片 -->
+  <view class="section-title">各项指标</view>
+  <view class="metrics-grid">
+    <view class="metric-card" wx:for="{{ detailRecord.metrics }}" wx:key="name">
+      <view class="metric-name">{{ item.name }}</view>
+      <view class="metric-value-row">
+        <text class="metric-value">{{ item.value }}</text>
+        <text class="metric-unit">{{ item.unit }}</text>
+      </view>
+      <view class="metric-range-row">
+        <text class="metric-range-text">{{ item.range }}</text>
+      </view>
+      <!-- 范围指示条 -->
+      <view class="range-bar">
+        <view class="range-track"></view>
+        <view class="range-pointer" style="left: {{ item.pointerLeft }}">
+          <view class="pointer-dot"></view>
+          <view class="pointer-line"></view>
+        </view>
+      </view>
+      <view class="metric-status" style="color: {{ item.statusColor }};">{{ item.status }}</view>
+    </view>
+  </view>
+
+  <!-- 柱状图 -->
+  <view class="section-title">综合评分分布</view>
+  <view class="bar-chart">
+    <view class="bar-item" wx:for="{{ detailRecord.barData }}" wx:key="label">
+      <view class="bar-label">{{ item.label }}</view>
+      <view class="bar-track">
+        <view class="bar-fill {{ item.barClass }}"></view>
+      </view>
+      <view class="bar-value">{{ item.value }}</view>
+    </view>
+  </view>
+
+  <!-- 健康总结 -->
+  <view class="section-title">健康总结</view>
+  <view class="summary-card">
+    <text class="summary-text">{{ detailRecord.summary }}</text>
+  </view>
+
+  <!-- 健康建议 -->
+  <view class="section-title">健康建议</view>
+  <view class="summary-card">
+    <text class="summary-text">{{ detailRecord.advices }}</text>
+  </view>
+
+  <!-- 底部间距 -->
+  <view style="height: 40rpx;"></view>
+</view>
+
+</view>

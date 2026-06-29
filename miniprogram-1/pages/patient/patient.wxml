@@ -1,0 +1,77 @@
+<view class="page">
+
+<!-- 顶部 -->
+<view class="header">
+  <text class="header-title">我的就诊人</text>
+  <text class="header-desc">可添加多位就诊人，预约时快速选择</text>
+</view>
+
+<!-- 列表 -->
+<view class="list-section">
+  <view wx:if="{{ patients.length === 0 }}" class="empty-state">
+    <van-icon name="friends-o" size="120rpx" color="#ddd" />
+    <text class="empty-text">暂无就诊人，点击下方添加</text>
+  </view>
+
+  <view class="patient-list">
+    <view class="patient-card" wx:for="{{ patients }}" wx:key="id">
+      <view class="card-main" bindtap="onEditTap" data-index="{{ index }}">
+        <view class="card-top-row">
+          <text class="patient-name">{{ item.userName }}</text>
+          <van-tag plain color="#2eb6a4" size="medium">{{ item.gender === 1 ? '男' : '女' }}</van-tag>
+        </view>
+        <view class="card-info-row">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{ item.age }}岁</text>
+        </view>
+        <view class="card-info-row">
+          <text class="info-label">身份证</text>
+          <text class="info-value">{{ item.idCard }}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <view class="action-btn action-edit" catchtap="onEditTap" data-index="{{ index }}">
+          <van-icon name="edit" size="28rpx" color="#2eb6a4" />
+          <text class="action-text">编辑</text>
+        </view>
+        <view class="action-btn action-delete" catchtap="onDeleteTap" data-id="{{ item.id }}">
+          <van-icon name="delete-o" size="28rpx" color="#e05050" />
+          <text class="action-text" style="color:#e05050;">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 添加按钮 -->
+<view class="add-btn-wrap">
+  <van-button type="info" block round color="#2eb6a4" icon="plus" bindtap="onShowForm">添加就诊人</van-button>
+</view>
+
+<!-- 添加/编辑弹窗 -->
+<van-popup show="{{ showForm }}" position="bottom" round custom-style="padding: 40rpx 32rpx 60rpx;">
+  <text class="form-title">{{ editingIndex >= 0 ? '编辑就诊人' : '添加就诊人' }}</text>
+
+  <view class="form-body">
+    <van-field value="{{ form.userName }}" label="姓名" placeholder="请输入姓名" border="{{ true }}" bind:change="onFormName" />
+    <view class="gender-row" bindtap="onFormGenderTap">
+  <text class="gender-label">性别</text>
+  <text class="gender-value">{{ form.gender === 1 ? '男' : (form.gender === 2 ? '女' : '请选择') }}</text>
+  <van-icon name="arrow" size="24rpx" color="#999" />
+</view>
+    <van-field value="{{ form.age }}" label="年龄" placeholder="请输入年龄" type="number" border="{{ true }}" bind:change="onFormAge" />
+    <van-field value="{{ form.idCard }}" label="身份证号" placeholder="请输入身份证号" maxlength="{{ 18 }}" border="{{ false }}" bind:change="onFormIdCard" />
+  </view>
+
+  <view class="form-btns">
+    <van-button plain round color="#2eb6a4" bindtap="onCancelForm">取消</van-button>
+    <van-button round color="#2eb6a4" bindtap="onSaveForm">保存</van-button>
+  </view>
+</van-popup>
+
+<!-- 性别选择 -->
+<van-popup show="{{ showGenderPicker }}" position="bottom" round bind:overlay-click="onCloseGender" z-index="{{ 999 }}">
+  <van-picker show-toolbar title="选择性别" columns="{{ genderColumns }}" bind:confirm="onConfirmGender" bind:cancel="onCloseGender" />
+</van-popup>
+
+</view>

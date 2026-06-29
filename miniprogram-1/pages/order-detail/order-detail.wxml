@@ -1,0 +1,88 @@
+<view class="page">
+
+<!-- 顶部状态 -->
+<view class="status-section">
+  <view class="status-bg"></view>
+  <view class="status-content">
+    <van-icon name="{{ statusIcon }}" size="80rpx" color="#fff" />
+    <text class="status-text">{{ order.statusText }}</text>
+    <text class="status-desc">{{ statusDesc }}</text>
+  </view>
+</view>
+
+<!-- 套餐信息 -->
+<view class="section">
+  <view class="section-title">套餐信息</view>
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">套餐名称</text>
+      <text class="info-value">{{ order.packageName }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">体检医院</text>
+      <text class="info-value">{{ order.hospital }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">预约日期</text>
+      <text class="info-value">{{ order.appointmentDate }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">订单金额</text>
+      <text class="info-value info-price">¥{{ order.price }}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 订单信息 -->
+<view class="section">
+  <view class="section-title">订单信息</view>
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">订单编号</text>
+      <text class="info-value">{{ order.orderNo }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">预约日期</text>
+      <text class="info-value">{{ order.createDate || '-' }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">预约时间</text>
+      <text class="info-value">{{ order.createTime || '-' }}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 就诊人信息 -->
+<view class="section">
+  <view class="section-title">就诊人信息</view>
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">姓名</text>
+      <text class="info-value">{{ order.userName }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">性别</text>
+      <text class="info-value">{{ order.gender === 1 ? '男' : (order.gender === 2 ? '女' : '-') }}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">年龄</text>
+      <text class="info-value">{{ order.age || '-' }}</text>
+    </view>
+    <view class="info-row" wx:if="{{ order.idCard }}">
+      <text class="info-label">身份证号</text>
+      <text class="info-value">{{ order.idCard }}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部操作 -->
+<view class="bottom-actions" wx:if="{{ order.status === 0 || order.status === 3 }}">
+  <van-button plain round color="#999" bindtap="onBack">返回</van-button>
+  <van-button wx:if="{{ order.status === 0 }}" round color="#2eb6a4" bindtap="onPay">去支付</van-button>
+  <van-button wx:if="{{ order.status === 3 }}" round color="#2eb6a4" bindtap="onReorder">重新预约</van-button>
+</view>
+<view class="bottom-actions" wx:else>
+  <van-button plain round color="#999" bindtap="onBack">返回</van-button>
+</view>
+
+</view>

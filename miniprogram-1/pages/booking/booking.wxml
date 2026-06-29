@@ -1,0 +1,147 @@
+<view class="page">
+
+<!-- ========== step 0: 填写信息 ========== -->
+<view wx:if="{{ step === 0 }}">
+
+  <view class="pkg-summary">
+    <view class="pkg-summary-name">{{ pkgName }}</view>
+    <view class="pkg-summary-hospital">{{ pkgHospital }}</view>
+    <view class="pkg-summary-price">
+      <text class="price-unit">¥</text>
+      <text class="price-num">{{ pkgPrice }}</text>
+      <text class="price-label">/人</text>
+    </view>
+  </view>
+  <view class="section-title">
+    预约人信息
+    <text class="choose-patient" bindtap="onChoosePatient">选择就诊人</text>
+  </view>
+  <view class="form-card">
+    <van-field value="{{ form.userName }}" label="姓名" placeholder="请输入姓名" border="{{ true }}" bind:change="onNameChange" />
+    <van-cell title="性别" value="{{ form.gender || '请选择' }}" is-link bindtap="onGenderTap" />
+    <van-field value="{{ form.age }}" label="年龄" placeholder="请输入年龄" type="number" border="{{ true }}" bind:change="onAgeChange" />
+    <van-field value="{{ form.idCard }}" label="身份证号" placeholder="请输入身份证号" maxlength="{{ 18 }}" border="{{ true }}" bind:change="onIdCardChange" />
+  </view>
+  
+  <view class="section-title">预约时间</view>
+  <view class="form-card">
+    <van-cell title="预约日期" value="{{ form.appointDate || '请选择日期' }}" is-link bindtap="onDateTap" />
+    <van-cell title="预约时段" value="{{ form.appointTime || '请选择时段' }}" is-link bindtap="onTimeTap" />
+  </view>
+  <!-- 就诊人选择弹窗 -->
+  <van-popup show="{{ showPatientPicker }}" position="bottom" round custom-style="padding: 32rpx; max-height: 60vh;">
+    <text class="picker-form-title">选择就诊人</text>
+    <scroll-view scroll-y style="max-height: 50vh;">
+      <view wx:if="{{ patientList.length === 0 }}" class="no-patient">
+        <text class="no-patient-text">暂无就诊人，请先添加</text>
+      </view>
+      <view class="patient-pick-card" wx:for="{{ patientList }}" wx:key="id" bindtap="onPickPatient" data-index="{{ index }}">
+        <view class="pick-top">
+          <text class="pick-name">{{ item.userName }}</text>
+          <van-tag plain color="#2eb6a4">{{ item.gender === 1 ? '男' : '女' }}</van-tag>
+        </view>
+        <text class="pick-info">{{ item.age }}岁 · {{ item.idCard }}</text>
+      </view>
+    </scroll-view>
+    <view class="pick-cancel-wrap">
+      <van-button plain round color="#999" bindtap="onClosePatientPicker">取消</van-button>
+    </view>
+  </van-popup>
+  <view class="section-title">备注信息</view>
+  <view class="form-card">
+    <van-field value="{{ form.remark }}" label="备注" type="textarea" placeholder="请输入备注信息（选填）" autosize border="{{ false }}" bind:change="onRemarkChange" />
+  </view>
+
+  <view class="submit-wrap">
+    <van-button type="info" block round color="#2eb6a4" bindtap="onSubmit">确认预约信息</van-button>
+  </view>
+
+</view>
+
+<!-- ========== step 1: 模拟支付 ========== -->
+<view wx:if="{{ step === 1 }}" class="pay-view">
+  <view class="pay-card">
+    <view class="pay-icon-wrap">
+      <van-icon name="balance-pay" size="80rpx" color="#2eb6a4" />
+    </view>
+    <view class="pay-pkg-name">{{ pkgName }}</view>
+    <view class="pay-amount">
+      <text class="pay-unit">¥</text>
+      <text class="pay-num">{{ pkgPrice }}</text>
+    </view>
+    <view class="pay-info-row">
+      <text class="pay-info-label">预约人</text>
+      <text class="pay-info-value">{{ form.userName }}</text>
+    </view>
+    <view class="pay-info-row">
+      <text class="pay-info-label">预约日期</text>
+      <text class="pay-info-value">{{ form.appointDate }} {{ form.appointTime }}</text>
+    </view>
+    <view class="pay-info-row" wx:if="{{ form.remark }}">
+      <text class="pay-info-label">备注</text>
+      <text class="pay-info-value">{{ form.remark }}</text>
+    </view>
+    <view class="pay-buttons">
+      <van-button plain round color="#2eb6a4" bindtap="onCancelPay">取消</van-button>
+      <van-button round color="#2eb6a4" bindtap="payOrder" loading="{{ paying }}">确认支付</van-button>
+    </view>
+  </view>
+</view>
+
+<!-- ========== step 2: 预约成功 ========== -->
+<view wx:if="{{ step === 2 }}" class="success-view">
+  <view class="success-icon-wrap">
+    <van-icon name="checked" size="120rpx" color="#2eb6a4" />
+  </view>
+  <view class="success-title">预约成功</view>
+  <view class="success-subtitle">请按时前往体检</view>
+
+  <view class="success-info-card">
+    <view class="success-info-row">
+      <text class="success-info-label">预约套餐</text>
+      <text class="success-info-value">{{ pkgName }}</text>
+    </view>
+    <view class="success-info-row">
+      <text class="success-info-label">体检医院</text>
+      <text class="success-info-value">{{ pkgHospital }}</text>
+    </view>
+    <view class="success-info-row">
+      <text class="success-info-label">预约人</text>
+      <text class="success-info-value">{{ form.name }}</text>
+    </view>
+    <view class="success-info-row">
+      <text class="success-info-label">预约时间</text>
+      <text class="success-info-value">{{ form.appointDate }} {{ form.appointTime }}</text>
+    </view>
+    <view class="success-info-row" wx:if="{{ form.remark }}">
+      <text class="success-info-label">备注</text>
+      <text class="success-info-value">{{ form.remark }}</text>
+    </view>
+    <view class="success-info-row">
+      <text class="success-info-label">支付金额</text>
+      <text class="success-info-value success-price">¥{{ pkgPrice }}</text>
+    </view>
+  </view>
+
+  <view class="success-buttons">
+    <van-button plain round color="#2eb6a4" bindtap="onGoHome">返回首页</van-button>
+    <van-button round color="#2eb6a4" bindtap="onGoOrder">查看订单</van-button>
+  </view>
+</view>
+
+<!-- 性别选择弹窗 -->
+<van-popup show="{{ showGender }}" position="bottom" round bind:overlay-click="onGenderClose">
+  <van-picker show-toolbar title="选择性别" columns="{{ genderColumns }}" bind:confirm="onGenderConfirm" bind:cancel="onGenderClose" />
+</van-popup>
+
+<!-- 日期选择弹窗 -->
+<van-popup show="{{ showDate }}" position="bottom" round bind:overlay-click="onDateClose">
+  <van-picker show-toolbar title="选择预约日期" columns="{{ dateColumns }}" bind:confirm="onDateConfirm" bind:cancel="onDateClose" />
+</van-popup>
+
+<!-- 时间段选择弹窗 -->
+<van-popup show="{{ showTime }}" position="bottom" round bind:overlay-click="onTimeClose">
+  <van-picker show-toolbar title="选择预约时段" columns="{{ timeColumns }}" bind:confirm="onTimeConfirm" bind:cancel="onTimeClose" />
+</van-popup>
+
+</view>

@@ -1,0 +1,355 @@
+/* ========================================
+   健康体检预约系统 - 首页样式（Vant Weapp 版）
+   配色方案：绿色健康主题
+   ======================================== */
+
+/* ---------- 全局页面样式 ---------- */
+page {
+  background-color: #f4f6f9;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  padding-bottom: 140rpx;
+}
+
+/* ==========================================
+   顶部固定容器（搜索栏 + 分类图标）
+   ========================================== */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: #ffffff;
+}
+
+/* 占位：高度与固定头部一致，防止内容被遮挡 */
+.header-spacer {
+  height: 320rpx;
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ---------- 搜索栏外层 + 城市定位 ---------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  padding-top: calc(16rpx + env(safe-area-inset-top));
+  background-color: #ffffff;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.loc-city {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.loc-arrow {
+  font-size: 20rpx;
+  color: #999999;
+  margin-left: 4rpx;
+}
+
+/* ==========================================
+   分类图标网格（自定义插槽样式）
+   ========================================== */
+.cate-icon-bg {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cate-emoji {
+  font-size: 38rpx;
+}
+
+/* 图标背景色 */
+.cate-green   { background: linear-gradient(135deg, #d4f5ef, #a8e6d8); }
+.cate-blue    { background: linear-gradient(135deg, #dceefb, #b8dcf5); }
+.cate-teal    { background: linear-gradient(135deg, #d0f0ec, #a0dfd8); }
+.cate-mint    { background: linear-gradient(135deg, #d5f5e6, #a8e8c8); }
+.cate-purple  { background: linear-gradient(135deg, #e8e0f8, #d0c4f0); }
+.cate-pink    { background: linear-gradient(135deg, #fde4ec, #f8c4d4); }
+.cate-orange  { background: linear-gradient(135deg, #fdecd0, #f5d8a8); }
+.cate-gold    { background: linear-gradient(135deg, #fdf6e3, #f5e6b8); }
+
+/* ==========================================
+   活动横幅
+   ========================================== */
+.promo-row {
+  display: flex;
+  gap: 16rpx;
+  margin: 20rpx 24rpx 0;
+}
+
+.promo-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.promo-card-job {
+  background: linear-gradient(135deg, #e8f8f5, #d0f0ea);
+  border: 1rpx solid #c2ebe2;
+}
+
+.promo-card-season {
+  background: linear-gradient(135deg, #e3f2fd, #cde7fa);
+  border: 1rpx solid #b8daf5;
+}
+
+.promo-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.promo-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #2d2d2d;
+  margin-bottom: 6rpx;
+}
+
+.promo-desc {
+  font-size: 20rpx;
+  color: #777777;
+}
+
+.promo-emoji {
+  font-size: 44rpx;
+  opacity: 0.7;
+}
+
+/* ==========================================
+   优惠券横幅
+   ========================================== */
+.coupon-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20rpx 24rpx 0;
+  padding: 28rpx 24rpx;
+  background: linear-gradient(135deg, #2eb6a4 0%, #1fa392 50%, #17917f 100%);
+  border-radius: 16rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰圆 */
+.coupon-banner::before {
+  content: '';
+  position: absolute;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  top: -40rpx;
+  right: 100rpx;
+}
+
+.coupon-banner::after {
+  content: '';
+  position: absolute;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  bottom: -20rpx;
+  left: 40rpx;
+}
+
+.coupon-left {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.coupon-price-wrap {
+  display: flex;
+  align-items: baseline;
+  margin-right: 16rpx;
+}
+
+.coupon-unit {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #ffd54f;
+}
+
+.coupon-price {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #ffd54f;
+  line-height: 1;
+}
+
+.coupon-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.coupon-main {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4rpx;
+}
+
+.coupon-sub {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.coupon-btn {
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0 32rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1a9e8f;
+  background-color: #ffffff;
+  border-radius: 28rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   Vant Tabs 微调
+   ========================================== */
+.filter-tabs {
+  margin: 20rpx 24rpx 0;
+}
+
+/* ==========================================
+   机构列表
+   ========================================== */
+.inst-list {
+  margin: 20rpx 24rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.inst-card {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.inst-img {
+  width: 220rpx;
+  height: 220rpx;
+  flex-shrink: 0;
+  background-color: #e8e8e8;
+}
+
+.inst-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx 20rpx;
+  min-width: 0;
+}
+
+.inst-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inst-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+  flex-wrap: wrap;
+}
+
+.inst-rating {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #ff9800;
+}
+
+.inst-sep {
+  font-size: 18rpx;
+  color: #dddddd;
+  margin: 0 8rpx;
+}
+
+.inst-pop {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.inst-book {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.inst-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.inst-rank {
+  font-size: 20rpx;
+  color: #2eb6a4;
+  font-weight: 500;
+  background-color: #f0faf8;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.inst-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-left: auto;
+}
+
+.inst-dist {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.inst-price {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #e85d3a;
+}
+
+.inst-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}

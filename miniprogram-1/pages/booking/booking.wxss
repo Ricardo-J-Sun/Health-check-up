@@ -1,0 +1,304 @@
+/* ========================================
+   预约页面 - 绿色健康主题
+   ======================================== */
+
+page {
+  background-color: #f4f6f9;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  padding-bottom: 60rpx;
+}
+
+/* ========== 套餐摘要 ========== */
+.pkg-summary {
+  background: linear-gradient(135deg, #2eb6a4, #1a9e8c);
+  padding: 40rpx 32rpx 36rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.pkg-summary::before {
+  content: '';
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  top: -60rpx;
+  right: -30rpx;
+}
+
+.pkg-summary-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10rpx;
+}
+
+.pkg-summary-hospital {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 20rpx;
+}
+
+.pkg-summary-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-unit {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.price-num {
+  font-size: 52rpx;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 6rpx;
+}
+
+.price-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========== 区块标题 ========== */
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  padding: 32rpx 32rpx 16rpx;
+}
+
+/* ========== 表单卡片 ========== */
+.form-card {
+  margin: 0 24rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+}
+
+/* ========== 提交按钮 ========== */
+.submit-wrap {
+  margin: 48rpx 24rpx 0;
+}
+
+/* ========== 支付页面 ========== */
+.pay-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40rpx 32rpx;
+}
+
+.pay-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx 40rpx;
+  width: 100%;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pay-icon-wrap {
+  margin-bottom: 24rpx;
+}
+
+.pay-pkg-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.pay-amount {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 32rpx;
+}
+
+.pay-unit {
+  font-size: 32rpx;
+  color: #2eb6a4;
+  font-weight: 600;
+}
+
+.pay-num {
+  font-size: 72rpx;
+  color: #2eb6a4;
+  font-weight: 700;
+}
+
+.pay-info-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.pay-info-label {
+  font-size: 28rpx;
+  color: #888888;
+}
+
+.pay-info-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.pay-buttons {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 40rpx;
+  width: 100%;
+}
+
+.pay-buttons van-button {
+  flex: 1;
+}
+
+/* ========== 成功页面 ========== */
+.success-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 32rpx 40rpx;
+  min-height: 100vh;
+}
+
+.success-icon-wrap {
+  margin-bottom: 20rpx;
+}
+
+.success-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.success-subtitle {
+  font-size: 28rpx;
+  color: #888888;
+  margin-bottom: 40rpx;
+}
+
+.success-info-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  width: 100%;
+  padding: 8rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+  margin-bottom: 48rpx;
+}
+
+.success-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.success-info-row:last-child {
+  border-bottom: none;
+}
+
+.success-info-label {
+  font-size: 28rpx;
+  color: #888888;
+}
+
+.success-info-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.success-price {
+  color: #2eb6a4;
+  font-weight: 700;
+  font-size: 32rpx;
+}
+
+.success-buttons {
+  display: flex;
+  gap: 24rpx;
+  width: 100%;
+}
+
+.success-buttons van-button {
+  flex: 1;
+}
+/* 选择就诊人 */
+.choose-patient {
+  font-size: 26rpx;
+  color: #2eb6a4;
+  font-weight: 400;
+  margin-left: 20rpx;
+}
+
+.picker-form-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 28rpx;
+}
+
+.no-patient {
+  padding: 80rpx 0;
+  text-align: center;
+}
+
+.no-patient-text {
+  font-size: 28rpx;
+  color: #bbb;
+}
+
+.patient-pick-card {
+  background: #f7f8fa;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.pick-top {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 10rpx;
+}
+
+.pick-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.pick-info {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.pick-cancel-wrap {
+  margin-top: 24rpx;
+}
+/* 在现有样式最后加上这段 */
+
+/* 备注文本域 */
+.form-card van-field {
+  min-height: 120rpx;
+}

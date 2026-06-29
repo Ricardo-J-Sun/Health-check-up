@@ -1,0 +1,49 @@
+<view class="page">
+  <!-- 顶部绿色区域 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="logo-wrap">
+      <view class="logo-icon">
+        <text class="logo-plus">+</text>
+      </view>
+      <text class="header-title">熙心健康体检</text>
+      <text class="header-desc">专业体检·用心守护您的健康</text>
+    </view>
+  </view>
+
+  <!-- 注册卡片 -->
+  <view class="form-card">
+    <text class="welcome-title">新用户注册</text>
+
+    <view class="input-wrap">
+      <text class="input-icon">📞</text>
+      <input class="input" placeholder="请输入手机号" bindinput="inputPhone" value="{{phone}}" maxlength="11" type="number" />
+    </view>
+
+    <view class="input-wrap code-wrap">
+      <text class="input-icon">✦</text>
+      <input class="input code-input" placeholder="请输入验证码" bindinput="inputCode" value="{{code}}" />
+      <text class="code-btn {{codeDisabled ? 'disabled' : ''}}" bindtap="getCode">{{codeText}}</text>
+    </view>
+
+    <view class="input-wrap">
+      <text class="input-icon">✦</text>
+      <input class="input" placeholder="请设置登录密码" password="{{!pwdShow}}" bindinput="inputPwd" value="{{pwd}}" />
+      <text class="show-pwd" bindtap="togglePwd">{{pwdShow ? '隐藏' : '显示'}}</text>
+    </view>
+
+    <view class="input-wrap">
+      <text class="input-icon">✦</text>
+      <input class="input" placeholder="请再次输入密码" password="true" bindinput="inputRePwd" value="{{rePwd}}" />
+    </view>
+
+    <button class="reg-btn" bindtap="register" disabled="{{!phone || !code || !pwd || !rePwd}}">立即注册</button>
+
+    <view class="register-link">
+      <text class="link-text">已有账号？</text>
+      <text class="link-highlight" bindtap="goLogin">去登录</text>
+    </view>
+  </view>
+
+  <text class="footer-text">熙心健康体检管理系统</text>
+</view>

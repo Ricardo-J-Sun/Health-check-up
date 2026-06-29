@@ -1,0 +1,133 @@
+<view class="container">
+
+<!-- 顶部固定区域：搜索栏 + 分类图标 -->
+<view class="fixed-header">
+
+  <!-- 搜索栏 (van-search) -->
+  <view class="top-bar">
+    <view class="location" bindtap="onLocationTap">
+      <text class="loc-city">{{city}}</text>
+      <text class="loc-arrow">▾</text>
+    </view>
+    <van-search
+      value="{{ searchValue }}"
+      placeholder="搜索医院"
+      shape="round"
+      background="#ffffff"
+      bind:change="onSearchChange"
+      bind:search="onSearch"
+    />
+    
+  </view>
+
+  <!-- 分类图标 (van-grid) -->
+  <van-grid column-num="4" border="{{ false }}" custom-class="category-grid">
+    <van-grid-item
+      wx:for="{{ categories }}"
+      wx:key="label"
+      text="{{ item.label }}"
+      custom-class="cate-grid-item"
+      bindtap="onCateTap"
+      data-url="{{ item.url }}"
+      data-label="{{item.label}}"
+    >
+      <view slot="icon" class="cate-icon-bg {{ item.color }}">
+        <text class="cate-emoji">{{ item.emoji }}</text>
+      </view>
+    </van-grid-item>
+  </van-grid>
+
+</view>
+
+<!-- 占位：防止内容被固定头部遮挡 -->
+<view class="header-spacer"></view>
+
+<!-- 活动横幅 -->
+<view class="promo-row">
+  <view bind:tap="getEntry" class="promo-card promo-card-job">
+    <view class="promo-info">
+      <text class="promo-title">极速入职体检</text>
+      <text class="promo-desc">快出报告 当天可约</text>
+    </view>
+    <text class="promo-emoji">💼</text>
+  </view>
+
+  <view class="promo-card promo-card-season">
+    <view class="promo-info">
+      <text class="promo-title">年中体检季</text>
+      <text class="promo-desc">关爱健康不缺席</text>
+    </view>
+    <text class="promo-emoji">💚</text>
+  </view>
+</view>
+
+<!-- 优惠券横幅 -->
+<view class="coupon-banner">
+  <view class="coupon-left">
+    <view class="coupon-price-wrap">
+      <text class="coupon-unit">¥</text>
+      <text class="coupon-price">408</text>
+    </view>
+    <view class="coupon-text">
+      <text class="coupon-main">超值体检礼包</text>
+      <text class="coupon-sub">限时领取 | 共5张优惠券</text>
+    </view>
+  </view>
+  <view class="coupon-btn">去使用</view>
+</view>
+
+<!-- 分类标签筛选 (van-tabs) -->
+<van-tabs
+  active="{{ activeTab }}"
+  type="card"
+  color="#2eb6a4"
+  title-active-color="#ffffff"
+  title-inactive-color="#555555"
+  bind:change="onTabChange"
+  custom-class="filter-tabs"
+>
+  <van-tab wx:for="{{ filterTags }}" wx:key="name" title="{{ item.name }}">
+  </van-tab>
+</van-tabs>
+
+<!-- 机构列表 -->
+<view class="inst-list">
+
+  <view class="inst-card" wx:for="{{ instList }}" wx:key="id" bindtap="onInstTap" data-id="{{ item.id }}"data-name="{{ item.hospitalName }}">
+    <image class="inst-img" src="{{ item.image }}" mode="aspectFill"></image>
+    <view class="inst-info">
+      <text class="inst-name">{{ item.hospitalName }}</text>
+      <view class="inst-meta">
+        <text class="inst-rating">★ {{ item.rating }}</text>
+        <text class="inst-sep">|</text>
+        <text class="inst-pop">人气值 {{ item.usedCount }}</text>
+        <text class="inst-sep">|</text>
+        <text class="inst-book">{{ item.businessHours }}</text>
+      </view>
+      <view class="inst-row">
+        <view class="inst-rank" wx:if="{{ item.rank }}">{{ item.rank }}</view>
+        <view class="inst-right">
+          <text class="inst-dist">{{ item.address }}</text>
+          <text class="inst-price">¥{{ item.price }}起</text>
+        </view>
+      </view>
+      <view class="inst-tags">
+        <van-tag
+          wx:for="{{ item.tags }}"
+          wx:for-item="tag"
+          wx:key="*this"
+          type="{{ tag.primary ? 'success' : 'default' }}"
+          plain="{{ !tag.primary }}"
+          color="{{ tag.primary ? '#2eb6a4' : '' }}"
+          custom-class="inst-tag"
+        >{{ tag.name }}</van-tag>
+      </view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 底部导航栏（组件） -->
+<tab-bar currentTab="{{0}}"></tab-bar>
+
+</view>

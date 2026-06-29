@@ -1,0 +1,96 @@
+<view class="page">
+
+<!-- 头像区域 -->
+<view class="avatar-section">
+  <view class="avatar-wrap" bindtap="onChangeAvatar">
+    <image class="avatar-img" src="{{ form.avatar || '/pages/images/user.png' }}" mode="aspectFill"></image>
+    <view class="avatar-edit-icon">
+      <van-icon name="photograph" size="24rpx" color="#ffffff" />
+    </view>
+  </view>
+  <text class="avatar-hint">点击更换头像</text>
+</view>
+
+<!-- 基本信息 -->
+<view class="section-title">基本信息</view>
+<view class="form-card">
+  <van-field
+    value="{{ form.username }}"
+    label="姓名"
+    placeholder="请输入姓名"
+    border="{{ true }}"
+    bind:change="onNameChange"
+  />
+  <van-cell title="性别" value="{{ form.gender }}" is-link bindtap="onGenderTap" />
+  <van-cell title="出生日期" value="{{ form.birthday }}" is-link bindtap="onBirthdayTap" />
+  <van-field
+    value="{{ form.phone }}"
+    label="手机号"
+    placeholder="请输入手机号"
+    type="number"
+    maxlength="{{ 11 }}"
+    border="{{ true }}"
+    bind:change="onPhoneChange"
+  />
+</view>
+
+<!-- 详细信息 -->
+<view class="section-title">详细信息</view>
+<view class="form-card">
+  <van-field
+    value="{{ form.email }}"
+    label="邮箱"
+    placeholder="请输入邮箱"
+    border="{{ true }}"
+    bind:change="onEmailChange"
+  />
+  <van-field
+    value="{{ form.idCard }}"
+    label="身份证号"
+    placeholder="请输入身份证号"
+    maxlength="{{ 18 }}"
+    border="{{ true }}"
+    bind:change="onIdCardChange"
+  />
+  <!-- <van-cell title="所在地区" value="{{ form.region }}" is-link bindtap="onRegionTap" /> -->
+  
+</view>
+
+<!-- 性别选择 -->
+<van-popup
+  show="{{ showGender }}"
+  position="bottom"
+  round
+  bind:overlay-click="onGenderClose"
+>
+  <van-picker
+    show-toolbar
+    title="选择性别"
+    columns="{{ genderColumns }}"
+    bind:confirm="onGenderConfirm"
+    bind:cancel="onGenderClose"
+  />
+</van-popup>
+
+<!-- 出生日期选择 -->
+<van-popup
+  show="{{ showBirthday }}"
+  position="bottom"
+  round
+  bind:overlay-click="onBirthdayClose"
+>
+  <van-picker
+    show-toolbar
+    title="选择出生日期"
+    columns="{{ birthdayColumns }}"
+    bind:confirm="onBirthdayConfirm"
+    bind:cancel="onBirthdayClose"
+  />
+</van-popup>
+
+<!-- 保存按钮 -->
+<view class="save-wrap">
+  <van-button type="info" block round color="#2eb6a4" bindtap="onSave">保存修改</van-button>
+</view>
+
+</view>

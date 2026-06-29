@@ -1,0 +1,109 @@
+page {
+  background: #f4f6f9;
+  font-family: "PingFang SC", "Microsoft YaHei";
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ===== 顶部状态 ===== */
+.status-section {
+  position: relative;
+  padding: 60rpx 32rpx 48rpx;
+}
+
+.status-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #2eb6a4, #1a9e8c);
+  border-radius: 0 0 48rpx 48rpx;
+}
+
+.status-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 16rpx;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.75);
+  margin-top: 8rpx;
+}
+
+/* ===== 区块 ===== */
+.section {
+  padding: 0 24rpx;
+  margin-top: 28rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.info-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  text-align: right;
+  margin-left: 24rpx;
+}
+
+.info-price {
+  color: #2eb6a4;
+  font-weight: 700;
+  font-size: 32rpx;
+}
+
+/* ===== 底部按钮 ===== */
+.bottom-actions {
+  display: flex;
+  gap: 24rpx;
+  padding: 48rpx 24rpx;
+}
+
+.bottom-actions van-button {
+  flex: 1;
+}

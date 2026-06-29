@@ -1,0 +1,152 @@
+<view class="page">
+
+<!-- 顶部标签筛选 -->
+<view class="fixed-tabs">
+  <van-tabs
+    active="{{ activeTab }}"
+    color="#2eb6a4"
+    title-active-color="#2eb6a4"
+    title-inactive-color="#888888"
+    line-width="60rpx"
+    line-height="6rpx"
+    bind:change="onTabChange"
+  >
+    <van-tab title="全部" />
+    <van-tab title="待支付" />
+    <van-tab title="待体检" />
+    <van-tab title="已完成" />
+    <van-tab title="已取消" />
+  </van-tabs>
+</view>
+
+<!-- 标签占位 -->
+<view class="tabs-spacer"></view>
+
+<!-- 订单列表 -->
+<scroll-view
+  class="order-scroll"
+  scroll-y="{{ true }}"
+  enhanced="{{ true }}"
+  show-scrollbar="{{ false }}"
+  bindscrolltolower="onLoadMore"
+  refresher-enabled="{{ true }}"
+  refresher-triggered="{{ refreshing }}"
+  bindrefresherrefresh="onRefresh"
+>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{ orderList.length === 0 && !loading }}">
+    <van-icon name="orders-o" size="120rpx" color="#dddddd" />
+    <text class="empty-text">暂无订单记录</text>
+  </view>
+
+  <!-- 订单卡片列表 -->
+  <view class="order-list">
+    <view
+      class="order-card"
+      wx:for="{{ orderList }}"
+      wx:key="id"
+      bindtap="onOrderTap"
+      data-id="{{ item.id }}"
+    >
+      <!-- 卡片头部：订单号 + 状态 -->
+      <view class="order-header">
+        <view class="order-no">
+          <text class="order-no-label">订单号</text>
+          <text class="order-no-value">{{ item.orderNo }}</text>
+        </view>
+        <van-tag
+          type="{{ item.statusType }}"
+          color="{{ item.statusColor }}"
+          round
+          size="medium"
+        >{{ item.statusText }}</van-tag>
+      </view>
+
+      <!-- 套餐信息 -->
+      <view class="order-body">
+        <view class="order-img-wrap">
+          <image class="order-img" src="{{ item.image }}" mode="aspectFill"></image>
+        </view>
+        <view class="order-detail">
+          <text class="order-pkg-name">{{ item.packageName }}</text>
+          <text class="order-hospital">{{ item.hospital }}</text>
+          <view class="order-date-row">
+            <van-icon name="clock-o" size="24rpx" color="#999999" />
+            <text class="order-date">{{ item.appointmentDate }}</text>
+          </view>
+        </view>
+        <view class="order-price-col">
+          <text class="order-price-unit">¥</text>
+          <text class="order-price">{{ item.price }}</text>
+          <text class="order-count">x{{ item.count }}</text>
+        </view>
+      </view>
+
+      <!-- 卡片底部：操作按钮 -->
+      <view class="order-footer" wx:if="{{ item.status === 0 || item.status === 3 }}">
+        <view class="order-footer-left">
+          <text class="order-total-label">实付</text>
+          <text class="order-total-unit">¥</text>
+          <text class="order-total-price">{{ item.totalPrice }}</text>
+        </view>
+        <view class="order-footer-btns">
+          <view
+            class="btn-cancel"
+            wx:if="{{ item.status === 0 }}"
+            catchtap="onCancelOrder"
+            data-id="{{ item.id }}"
+          >取消订单</view>
+          <view
+            class="btn-pay"
+            wx:if="{{ item.status === 0 }}"
+            catchtap="onPayOrder"
+            data-id="{{ item.id }}"
+          >去支付</view>
+          <view
+            class="btn-again"
+            wx:if="{{ item.status === 3 }}"
+            catchtap="onReorder"
+            data-id="{{ item.id }}"
+          >再次预约</view>
+        </view>
+      </view>
+
+      <!-- 已完成/待体检的简单底部 -->
+      <view class="order-footer-simple" wx:if="{{ item.status === 1 || item.status === 2 }}">
+        <view class="order-footer-left">
+          <text class="order-total-label">实付</text>
+          <text class="order-total-unit">¥</text>
+          <text class="order-total-price">{{ item.totalPrice }}</text>
+        </view>
+        <view class="order-footer-btns">
+          <view
+            class="btn-report"
+            wx:if="{{ item.status === 2 }}"
+            catchtap="onViewReport"
+            data-id="{{ item.id }}"
+          >查看报告</view>
+          <view
+            class="btn-again-small"
+            catchtap="onReorder"
+            data-id="{{ item.id }}"
+          >再次预约</view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="load-status" wx:if="{{ orderList.length > 0 }}">
+    <van-loading wx:if="{{ loading }}" size="24px" color="#2eb6a4">加载中...</van-loading>
+    <text wx:elif="{{ noMore }}" class="no-more-text">— 没有更多订单了 —</text>
+    <text wx:else class="load-hint">上拉加载更多</text>
+  </view>
+
+</scroll-view>
+
+<!-- 底部导航栏 -->
+<tab-bar currentTab="{{3}}"></tab-bar>
+
+</view>

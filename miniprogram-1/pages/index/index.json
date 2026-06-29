@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "tab-bar": "/compoents/tab-bar/tab-bar",
+    "van-search": "@vant/weapp/search/index",
+    "van-grid": "@vant/weapp/grid/index",
+    "van-grid-item": "@vant/weapp/grid-item/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tag": "@vant/weapp/tag/index",
+    "van-button":"@vant/weapp/button/index"
+  },
+  "navigationBarBackgroundColor": "#00b26a"
+  
+}

@@ -1,0 +1,28 @@
+<view class="pay-view">
+  <view class="pay-card">
+    <view class="pay-icon-wrap">
+      <van-icon name="balance-pay" size="80rpx" color="#2eb6a4" />
+    </view>
+    <view class="pay-pkg-name">{{ packageName }}</view>
+    <view class="pay-amount">
+      <text class="pay-unit">¥</text>
+      <text class="pay-num">{{ price }}</text>
+    </view>
+    <view class="pay-info-row">
+      <text class="pay-info-label">订单号</text>
+      <text class="pay-info-value">{{ orderId }}</text>
+    </view>
+    <view class="pay-info-row">
+      <text class="pay-info-label">体检医院</text>
+      <text class="pay-info-value">{{ hospital }}</text>
+    </view>
+    <view class="pay-info-row">
+      <text class="pay-info-label">预约日期</text>
+      <text class="pay-info-value">{{ appointmentDate }}</text>
+    </view>
+    <view class="pay-buttons">
+      <van-button plain round color="#2eb6a4" bindtap="onCancel">取消</van-button>
+      <van-button round color="#2eb6a4" bindtap="onPay" loading="{{ paying }}">确认支付</van-button>
+    </view>
+  </view>
+</view>

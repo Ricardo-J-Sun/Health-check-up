@@ -1,0 +1,185 @@
+/* ========================================
+   预约套餐页 - 绿色健康主题
+   ======================================== */
+
+   page {
+    background-color: #f4f6f9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  
+  .page {
+    min-height: 100vh;
+    background-color: #f4f6f9;
+    padding-bottom: 140rpx;
+  }
+  
+  /* ==========================================
+     顶部固定区域
+     ========================================== */
+  .fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: #ffffff;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  }
+  
+  .search-wrap {
+    padding: 12rpx 0;
+  }
+  
+  .header-spacer {
+    height: 220rpx;
+  }
+  
+  /* ==========================================
+     可滚动列表区域
+     ========================================== */
+  .package-scroll {
+    height: calc(100vh - 220rpx - 140rpx);
+  }
+  
+  .pkg-list {
+    padding: 20rpx 28rpx 0;
+  }
+  
+  /* ==========================================
+     套餐卡片
+     ========================================== */
+  .pkg-card {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 20rpx;
+    overflow: hidden;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+    margin-bottom: 24rpx;
+  }
+  
+  .pkg-img {
+    width: 240rpx;
+    height: 240rpx;
+    flex-shrink: 0;
+    background-color: #eeeeee;
+  }
+  
+  .pkg-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20rpx 24rpx;
+    min-width: 0;
+  }
+  
+  .pkg-name {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #2d2d2d;
+    margin-bottom: 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .pkg-hospital {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10rpx;
+  }
+  
+  .pkg-hospital-name {
+    font-size: 22rpx;
+    color: #888888;
+    margin-left: 6rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .pkg-items-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14rpx;
+    flex: 1;
+  }
+  
+  .pkg-items-label {
+    font-size: 20rpx;
+    color: #2eb6a4;
+    background-color: #eafaf7;
+    padding: 2rpx 10rpx;
+    border-radius: 6rpx;
+    margin-right: 10rpx;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  
+  .pkg-items-text {
+    font-size: 22rpx;
+    color: #999999;
+    line-height: 1.6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .pkg-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .pkg-price-row {
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .pkg-price-unit {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #e85d3a;
+  }
+  
+  .pkg-price {
+    font-size: 36rpx;
+    font-weight: 800;
+    color: #e85d3a;
+    line-height: 1;
+    margin-right: 10rpx;
+  }
+  
+  .pkg-price-origin {
+    font-size: 22rpx;
+    color: #cccccc;
+    text-decoration: line-through;
+  }
+  
+  .pkg-tags {
+    display: flex;
+    gap: 8rpx;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  
+  /* ==========================================
+     加载状态
+     ========================================== */
+  .load-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32rpx 0 48rpx;
+  }
+  
+  .no-more-text {
+    font-size: 24rpx;
+    color: #cccccc;
+  }
+  
+  .load-hint {
+    font-size: 24rpx;
+    color: #bbbbbb;
+  }

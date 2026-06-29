@@ -1,0 +1,134 @@
+<view class="page">
+
+<!-- 用户信息头部 -->
+<view class="user-header">
+  <!-- 状态栏占位 -->
+  <view class="status-bar"></view>
+  <!-- 标题栏 -->
+  <view class="nav-bar">
+    <text class="nav-title">我的</text>
+  </view>
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <image class="avatar" src="{{ userInfo.avatarUrl || '/pages/images/user.png' }}" mode="aspectFill"
+    bindtap="onEditProfile"
+    ></image>
+    <view class="user-detail">
+      <view class="user-name-row">
+        <text class="user-name">{{ userInfo.username || '点击登录' }}</text>
+        <van-tag size="medium" round plain color="#ffffff" custom-class="member-tag">{{ userInfo.memberLevel || '普通会员' }}</van-tag>
+      </view>
+      <text class="user-phone">{{ userInfo.phone || '绑定手机号，享受更多服务' }}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 订单统计卡片 -->
+<view class="order-card">
+  <view class="stat-item" bindtap="onOrderTap" data-status="0">
+    <text class="stat-num">{{ orderStats.pending }}</text>
+    <text class="stat-label">待支付</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item" bindtap="onOrderTap" data-status="1">
+    <text class="stat-num">{{ orderStats.confirmed }}</text>
+    <text class="stat-label">待体检</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item" bindtap="onOrderTap" data-status="2">
+    <text class="stat-num">{{ orderStats.completed }}</text>
+    <text class="stat-label">已完成</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item" bindtap="onOrderTap" data-status="3">
+    <text class="stat-num">{{ orderStats.cancelled }}</text>
+    <text class="stat-label">已取消</text>
+  </view>
+</view>
+
+<!-- 健康服务 -->
+<view class="section">
+  <view class="section-title">健康服务</view>
+  <view class="menu-card">
+    <view class="menu-item" bindtap="onMenuTap" data-url="/pages/data/data">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-green">
+          <van-icon name="orders-o" size="36rpx" color="#2eb6a4" />
+        </view>
+        <text class="menu-text">体检数据</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+
+    <view class="menu-item" bindtap="onMenuTap" data-url="/pages/favorite/favorite">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-orange">
+          <van-icon name="star-o" size="36rpx" color="#ff9800" />
+        </view>
+        <text class="menu-text">我的收藏</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+
+    <view class="menu-item menu-item-last" bindtap="onMenuTap" data-url="/pages/patient/patient">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-blue">
+          <van-icon name="friends-o" size="36rpx" color="#4a90d9" />
+        </view>
+        <text class="menu-text">就诊人管理</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+  </view>
+</view>
+
+<!-- 其他设置 -->
+<view class="section">
+  <view class="section-title">其他</view>
+  <view class="menu-card">
+    <view class="menu-item" bindtap="onMenuTap" data-url="/pages/notification/notification">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-teal">
+          <van-icon name="bell" size="36rpx" color="#2eb6a4" />
+        </view>
+        <text class="menu-text">消息通知</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+
+    <view class="menu-item" bindtap="onMenuTap" data-url="/pages/contact/contact">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-purple">
+          <van-icon name="service-o" size="36rpx" color="#9c27b0" />
+        </view>
+        <text class="menu-text">联系客服</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+
+    <view class="menu-item" bindtap="onMenuTap" data-url="/pages/about/about">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-grey">
+          <van-icon name="info-o" size="36rpx" color="#666666" />
+        </view>
+        <text class="menu-text">关于我们</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+
+    <view class="menu-item menu-item-last" bindtap="onMenuTap" data-url="/pages/feedback/feedback">
+      <view class="menu-left">
+        <view class="menu-icon-wrap menu-icon-pink">
+          <van-icon name="comment-o" size="36rpx" color="#e91e63" />
+        </view>
+        <text class="menu-text">意见反馈</text>
+      </view>
+      <van-icon name="arrow" size="28rpx" color="#cccccc" />
+    </view>
+  </view>
+</view>
+
+<!-- 底部导航栏 -->
+<tab-bar currentTab="{{4}}"></tab-bar>
+
+</view>

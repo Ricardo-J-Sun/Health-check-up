@@ -1,0 +1,179 @@
+page {
+  background: #f4f6f9;
+  font-family: "PingFang SC", "Microsoft YaHei";
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ===== 顶部 ===== */
+.header {
+  background: linear-gradient(135deg, #2eb6a4, #1a9e8c);
+  padding: 40rpx 32rpx 48rpx;
+  border-radius: 0 0 48rpx 48rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  width: 260rpx;
+  height: 260rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  top: -80rpx;
+  right: -40rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.header-desc {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.75);
+}
+
+/* ===== 列表区 ===== */
+.list-section {
+  padding: 32rpx 24rpx 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0 80rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #bbb;
+  margin-top: 20rpx;
+}
+
+.patient-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+
+.card-main {
+  padding: 28rpx 28rpx 20rpx;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.patient-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+  width: 110rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #555;
+}
+
+.card-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+  padding: 16rpx 0;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.action-btn + .action-btn {
+  border-left: 1rpx solid #f0f0f0;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #2eb6a4;
+}
+
+/* ===== 添加按钮 ===== */
+.add-btn-wrap {
+  padding: 32rpx 24rpx;
+}
+
+/* ===== 弹窗表单 ===== */
+.form-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+  display: block;
+  margin-bottom: 36rpx;
+}
+
+.form-body {
+  background: #f7f8fa;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 40rpx;
+}
+
+.form-btns {
+  display: flex;
+  gap: 24rpx;
+}
+
+.form-btns van-button {
+  flex: 1;
+}
+.gender-row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.gender-label {
+  font-size: 28rpx;
+  color: #333;
+  width: 120rpx;
+}
+
+.gender-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
