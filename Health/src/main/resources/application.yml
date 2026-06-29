@@ -1,0 +1,29 @@
+server:
+   port: 8080
+spring:
+   datasource:
+       driver-class-name: com.mysql.cj.jdbc.Driver
+       url: jdbc:mysql://localhost:3306/health_exam?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+       username: root
+       password: 123456
+   data:
+     redis:
+       host: 127.0.0.1
+       port: 6379
+   servlet:
+      multipart:
+        max-file-size: 10MB
+        max-request-size: 10MB
+minio:
+  endpoint: http://127.0.0.1:9005
+  access-key: root
+  secret-key: 12345678
+  bucket-name: health
+allow:
+  origin: http://localhost:58188
+ignore:
+  white:
+    urls:
+      - /user/register
+      - /user/login
+      - /pay/notify
