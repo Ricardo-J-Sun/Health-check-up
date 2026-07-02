@@ -1,7 +1,14 @@
 package com.li.controller;
 
+import com.li.VO.ResultJson;
+import com.li.entity.PackageItem;
+import com.li.service.PackageItemService;
+import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /**
  * <p>
@@ -14,5 +21,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/packageItem")
 public class PackageItemController {
+    @Resource
+    PackageItemService packageItemService;
 
+    @GetMapping("/searchOne")
+    public ResultJson<List<PackageItem>> searchOne(Long id){
+        return ResultJson.success(packageItemService.searchOne(id));
+    }
 }

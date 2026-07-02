@@ -1,4 +1,4 @@
-const BASE_URL = 'http://10.168.71.13:8080'
+const BASE_URL = 'http://127.0.0.1:8080'
 
 let requestCount = 0
 

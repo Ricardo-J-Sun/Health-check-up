@@ -235,13 +235,17 @@ Page({
       }
     }
     if (pkg) {
-      wx.navigateTo({
-        url: '/pages/booking/booking?id=' + pkg.id
-          + '&name=' + pkg.name
-          + '&hospital=' + pkg.hospital
-          + '&price=' + pkg.price
-      });
+      wx.setStorageSync('currentPkg', pkg);
+      wx.navigateTo({ url: '/pages/pkg-detail/pkg-detail' });
     }
+    // if (pkg) {
+    //   wx.navigateTo({
+    //     url: '/pages/booking/booking?id=' + pkg.id
+    //       + '&name=' + pkg.name
+    //       + '&hospital=' + pkg.hospital
+    //       + '&price=' + pkg.price
+    //   });
+    // }
   },
 
   /**

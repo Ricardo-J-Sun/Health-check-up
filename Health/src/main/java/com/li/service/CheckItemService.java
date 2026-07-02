@@ -2,6 +2,9 @@ package com.li.service;
 
 import com.li.entity.CheckItem;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.li.entity.PackageItem;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +16,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface CheckItemService extends IService<CheckItem> {
 
+    List<CheckItem> initPkg(List<PackageItem> list);
 }

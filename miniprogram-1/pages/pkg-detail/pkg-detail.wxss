@@ -1,0 +1,298 @@
+page {
+  background: #f4f6f9;
+  font-family: "PingFang SC", "Microsoft YaHei";
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* ===== 顶部横幅 ===== */
+.banner {
+  position: relative;
+  height: 320rpx;
+  overflow: hidden;
+}
+
+.banner-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #2eb6a4, #1a9e8c);
+}
+
+.banner-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+}
+
+.banner-name {
+  position: absolute;
+  bottom: 40rpx;
+  left: 32rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+  z-index: 1;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+}
+
+/* ===== 标题区域 ===== */
+.title-section {
+  background: #fff;
+  padding: 32rpx 28rpx 28rpx;
+  margin-top: -20rpx;
+  position: relative;
+  z-index: 2;
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.pkg-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 14rpx;
+}
+
+.price-symbol {
+  font-size: 28rpx;
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.price-num {
+  font-size: 48rpx;
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 8rpx;
+}
+
+.price-origin {
+  font-size: 24rpx;
+  color: #ccc;
+  text-decoration: line-through;
+  margin-left: 16rpx;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+}
+
+.meta-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.meta-sep {
+  font-size: 24rpx;
+  color: #ddd;
+  margin: 0 12rpx;
+}
+
+/* ===== 通用区块 ===== */
+.section {
+  padding: 32rpx 24rpx 0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 简介卡片 ===== */
+.intro-card {
+  background: #f7f8fa;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+}
+
+.intro-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* ===== 检查项目 ===== */
+.items-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 8rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.item-icon-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* ===== 医院卡片 ===== */
+.hospital-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.hospital-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.hospital-info:last-child {
+  margin-bottom: 0;
+}
+
+.hospital-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.hospital-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.hospital-addr {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.hospital-time {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* ===== 预约须知 ===== */
+.notice-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.notice-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.notice-item:last-child {
+  margin-bottom: 0;
+}
+
+.notice-num {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #2eb6a4;
+  color: #fff;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  margin-top: 2rpx;
+}
+
+.notice-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ===== 底部固定栏 ===== */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.06);
+  z-index: 100;
+}
+
+.bottom-price {
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.bottom-price-num {
+  font-size: 40rpx;
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.bottom-btn-wrap van-button {
+  height: 88rpx;
+  line-height: 88rpx;
+}

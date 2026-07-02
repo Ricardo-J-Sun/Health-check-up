@@ -37,10 +37,10 @@ timeColumns: []
 
   onLoad: function (options) {
     this.setData({
-      'form.packageId':options.id,
+      'form.packageId': options.id,
       pkgId: options.id || 0,
-      pkgName: options.name || '体检套餐',
-      pkgHospital: options.hospital || '',
+      pkgName: decodeURIComponent(options.name || '体检套餐'),
+      pkgHospital: decodeURIComponent(options.hospital || ''),
       pkgPrice: options.price || 0
     });
     this._initDateColumns();

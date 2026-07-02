@@ -13,7 +13,7 @@ Page({
     // 分类图标数据
     categories: [
       { label: '体检医院', emoji: '🏥', color: 'cate-green',  url: '/pages/hospital/hospital' },
-      { label: '全部体检', emoji: '📋', color: 'cate-blue',   url: '/pages/package/package' },
+      { label: '全部项目', emoji: '📋', color: 'cate-blue',   url: '/pages/package/package' },
       { label: '体检报告', emoji: '📊', color: 'cate-teal',   url: '/pages/data/data' },
       { label: '入职体检', emoji: '💼', color: 'cate-mint',   url: '/pages/package/package' },
       { label: '常规体检', emoji: '🩺', color: 'cate-purple', url: '/pages/package/package' },
@@ -69,9 +69,12 @@ Page({
   onCateTap: function (e) {
     var url = e.currentTarget.dataset.url;
     var label=e.currentTarget.dataset.label;
-    if (url) {
+    if (url&&label!=='全部项目') {
       wx.navigateTo({ url: url+'?category='+label });
+    }else{
+      wx.navigateTo({url:url})
     }
+
   },
 
   // ====== 筛选标签切换 ======

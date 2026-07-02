@@ -1,0 +1,104 @@
+<view class="page">
+
+<!-- 顶部渐变横幅 -->
+<view class="banner">
+  <view class="banner-bg"></view>
+  <image class="banner-img" src="{{ pkg.image || '/pages/images/hospital1.jpg' }}" mode="aspectFill"></image>
+  <text class="banner-name">{{ pkg.name }}</text>
+</view>
+
+<!-- 套餐名称 + 价格 -->
+<view class="title-section">
+  <view class="title-row">
+    <text class="pkg-name">{{ pkg.name }}</text>
+    <van-tag plain color="#2eb6a4" size="medium">{{ pkg.category || '基础体检' }}</van-tag>
+  </view>
+  <view class="price-row">
+    <text class="price-symbol">¥</text>
+    <text class="price-num">{{ pkg.price }}</text>
+    <text class="price-unit">/ 人次</text>
+    <text class="price-origin" wx:if="{{ pkg.originPrice }}">¥{{ pkg.originPrice }}</text>
+  </view>
+  <view class="meta-row">
+    <text class="meta-text">适用人群：{{ pkg.crowd || '全年龄段' }}</text>
+    <text class="meta-sep">|</text>
+    <text class="meta-text">已售 {{ pkg.popularity || '0' }}+</text>
+  </view>
+</view>
+
+<!-- 套餐简介 -->
+<view class="section">
+  <text class="section-title">套餐简介</text>
+  <view class="intro-card">
+    <text class="intro-text">{{ pkg.intro || '全面覆盖基础健康检查项目，帮助您及时了解身体状况，养成定期体检的健康习惯。检查全程约1小时，当天即可完成。' }}</text>
+  </view>
+</view>
+
+<!-- 检查项目 -->
+<view class="section">
+  <text class="section-title">检查项目</text>
+  <view class="items-card">
+    <view class="item-row" wx:for="{{ checkItems }}" wx:key="name">
+      <view class="item-left">
+        <view class="item-icon-wrap" style="background: {{ item.iconBg }}">
+          <van-icon name="{{ item.icon }}" size="32rpx" color="{{ item.iconColor }}" />
+        </view>
+        <text class="item-name">{{ item.name }}</text>
+      </view>
+      <van-tag type="success" plain color="#2eb6a4" size="medium">已包含</van-tag>
+    </view>
+  </view>
+</view>
+
+<!-- 医院信息 -->
+<view class="section">
+  <text class="section-title">体检医院</text>
+  <view class="hospital-card">
+    <view class="hospital-info">
+      <van-icon name="location-o" size="28rpx" color="#2eb6a4" />
+      <view class="hospital-text">
+        <text class="hospital-name">{{ pkg.hospital }}</text>
+        <text class="hospital-addr">{{ pkg.address || '暂无详细地址' }}</text>
+      </view>
+    </view>
+    <view class="hospital-info" wx:if="{{ pkg.workTime }}">
+      <van-icon name="clock-o" size="28rpx" color="#999" />
+      <text class="hospital-time">{{ pkg.workTime }}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 预约须知 -->
+<view class="section">
+  <text class="section-title">预约须知</text>
+  <view class="notice-card">
+    <view class="notice-item">
+      <text class="notice-num">1</text>
+      <text class="notice-text">检查当天请空腹前往，体检前一天勿饮酒</text>
+    </view>
+    <view class="notice-item">
+      <text class="notice-num">2</text>
+      <text class="notice-text">请携带本人身份证原件</text>
+    </view>
+    <view class="notice-item">
+      <text class="notice-num">3</text>
+      <text class="notice-text">如需改期或取消，请提前24小时操作</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部间距 -->
+<view style="height: 180rpx;"></view>
+
+<!-- 底部固定栏 -->
+<view class="bottom-bar">
+  <view class="bottom-price">
+    <text class="bottom-label">套餐价格</text>
+    <text class="bottom-price-num">¥{{ pkg.price }}</text>
+  </view>
+  <view class="bottom-btn-wrap">
+    <van-button round color="#2eb6a4" custom-style="padding: 0 60rpx;" bindtap="onBook">立即预约</van-button>
+  </view>
+</view>
+
+</view>
